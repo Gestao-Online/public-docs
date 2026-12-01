@@ -41,6 +41,10 @@ Neste momento, escolha a forma de exportação dos dados: **detalhada** ou **res
 
 ![Selecionando tipo de exportação](/erp-v2/assets/assets_relatorios_exportados_formatados_7.png)
 
+{% hint style="info" %}
+**Informação:** Ao lado das opções, há um ícone **`?`**. Passe o mouse sobre ele para ver a explicação de cada configuração. 😉👍
+{% endhint %}
+
 ## Modos de Configuração
 
 Ao escolher um dos itens, há duas opções:  
@@ -83,21 +87,88 @@ Assim, o sistema insere uma linha com o resultado do cálculo. Veja o exemplo ab
 
 ![Exemplo de cálculo na planilha](/erp-v2/assets/assets_relatorios_exportados_formatados_12.png)  
 
+#### Ordenação (Opcional)
+
+No painel **Ordenação**, arraste as colunas para definir a sequência em que os registros serão exibidos. Em cada coluna, escolha entre **Crescente** (A–Z, do menor para o maior) ou **Decrescente** (Z–A, do maior para o menor).
+
+É possível ordenar por mais de uma coluna. Nesse caso, a ordem da lista define a prioridade: a primeira coluna é ordenada antes das demais.
+
+![Ordenação das colunas do relatório](/erp-v2/assets/assets_relatorios_exportados_formatados_18.png)
+
 ### Configuração e Visualização
 
-Quando o **Modo de configuração de visualização** é ativado, uma tela interativa é aberta, permitindo mover as colunas com o mouse ou ajustar suas larguras usando o separador entre elas. As configurações de cálculo também aparecem na parte inferior, facilitando a definição.
+Quando o **Modo de configuração de visualização** é ativado, uma tela interativa é aberta, permitindo mover as colunas com o mouse ou ajustar suas larguras usando o separador entre elas. As configurações de cálculo também aparecem na parte inferior, facilitando a definição. Para ordenar, clique no ícone de ordenação da coluna: o número exibido indica a prioridade. A prévia mostra somente a estrutura do relatório, sem os dados reais.
 
 ![Modo de visualização e configuração](/erp-v2/assets/assets_relatorios_exportados_formatados_13.gif)  
 
+### Colunas Calculadas (Opcional)
+
+No painel **Colunas calculadas**, é possível criar novas colunas a partir de fórmulas semelhantes às do Excel, sem alterar os dados originais. Clique em **Adicionar coluna calculada** e preencha os campos:
+
+- **Nome da coluna:** Título que será exibido no relatório;
+- **Tipo de retorno:** Formato do resultado, como *Texto*, *Inteiro*, *Decimal*, *Monetário*, *Percentual*, *Data*, *Booleano* ou *JSON*;
+- **Ativa:** Define se a coluna será incluída no relatório;
+- **Tipo de cálculo:** Forma como o resultado será obtido, conforme a tabela abaixo.
+
+| Tipo de cálculo | Quando utilizar | Exemplo |
+| --- | --- | --- |
+| **Expressão matemática** | Calcular um valor em cada linha | `{valor} - {desconto}` |
+| **Condicional (SE/SENÃO)** | Escolher um valor conforme uma condição | Se `{quantidade} > 10`, então `{valor} * 0.9`, senão `{valor}` |
+| **Agregação** | Resumir uma coluna com soma, contagem, média, mínimo ou máximo | Média da coluna de valor |
+| **Acumulador** | Somar ou contar valores de forma acumulada, linha a linha | Soma acumulada da coluna de valor |
+
+Nos tipos **Agregação** e **Acumulador**, escolha também o **Escopo**: *Grupo*, que calcula ou reinicia o resultado a cada grupo, ou *Relatório*, que considera todas as linhas. O escopo *Grupo* exige uma coluna em **Agrupar coluna**.
+
+![Criação de uma coluna calculada](/erp-v2/assets/assets_relatorios_exportados_formatados_19.png)
+
+Durante o preenchimento, o sistema valida a fórmula e informa se há algum erro. Ao finalizar, clique em **Salvar coluna**.
+
+{% hint style="info" %}
+**Informação:** Os campos utilizados na fórmula precisam estar em **Campos para exportação**. Na fórmula, utilize ponto para decimais (`0.9`) e `;` ou `,` para separar argumentos. As colunas calculadas não podem ser utilizadas em **Ordenação** e nem na soma ou contagem de **Cálculos**.
+{% endhint %}
+
+### Formatação Condicional (Opcional)
+
+Com a **Formatação condicional**, é possível destacar células ou linhas quando uma condição for atendida. Por exemplo, exibir valores negativos em vermelho. Clique em **Adicionar regra** e configure:
+
+- **Coluna avaliada:** Coluna cujo valor será comparado;
+- **Aplicar à:** *Célula da coluna avaliada* ou *Linha inteira*;
+- **Condição:** Comparação a ser realizada, como *É igual a*, *Maior que*, *Está entre*, *Contém* ou *Está vazio*. As opções variam conforme o tipo da coluna;
+- **Cor de fundo** e **Cor do texto:** Cores aplicadas quando a condição for atendida. É necessário escolher ao menos uma.
+
+![Criação de uma regra de formatação condicional](/erp-v2/assets/assets_relatorios_exportados_formatados_20.png)
+
+Após clicar em **Salvar regra**, utilize as setas para alterar a ordem das regras. Quando mais de uma for atendida, a cor de fundo e a cor do texto serão definidas, separadamente, pela primeira regra da lista que tiver cada cor configurada.
+
+{% hint style="warning" %}
+**Atenção:** As regras sobre colunas calculadas são aplicadas somente em **Planilha**. Além disso, na planilha, as condições de padrão (*like* e *notlike*) não diferenciam maiúsculas de minúsculas, mesmo com essa opção marcada.
+{% endhint %}
+
 ### Tipo de Arquivo — Planilha/PDF
 
-Escolha se o cabeçalho personalizado aparecerá ou não e, em seguida, defina o tipo de arquivo a ser gerado — **Planilha** ou **PDF**. Ao selecionar **PDF**, haverá duas opções de layout: **retrato** ou **paisagem**, conforme demonstrado abaixo:
+Em **Ocultar cabeçalho?**, selecione **Sim** para remover o cabeçalho personalizado ou **Não** para exibi-lo. Os títulos das colunas são mantidos nas duas opções. Em seguida, defina o tipo de arquivo a ser gerado — **Planilha** ou **PDF**. Ao selecionar **PDF** na forma de exportação **resumida**, haverá duas opções de layout: **retrato** ou **paisagem**, conforme demonstrado abaixo:
 
 {% hint style="info" %}
 **Informação:** O cabeçalho personalizado inclui o logotipo da sua empresa, os dados de quem emitiu o relatório e a data e hora da emissão! 😉👍
 {% endhint %}
 
 ![Opções de exportação PDF](/erp-v2/assets/assets_relatorios_exportados_formatados_14.gif)  
+
+### Tema do Relatório
+
+Por padrão, a opção **Usar tema padrão** está ativada, mantendo as cores configuradas na plataforma. Ao desativá-la, é possível personalizar as seguintes cores:
+
+- **Primária:** Grupos e resumo;
+- **Secundária:** Cabeçalhos das colunas;
+- **Fonte padrão:** Textos do relatório;
+- **Fundo dos dados:** Fundo das linhas;
+- **Linhas alternadas:** Fundo das linhas intercaladas.
+
+![Personalização do tema do relatório](/erp-v2/assets/assets_relatorios_exportados_formatados_21.png)
+
+{% hint style="info" %}
+**Informação:** As cores da **Formatação condicional** têm prioridade sobre as cores do tema. 😉👍
+{% endhint %}
 
 ### Restrições/Exceções dos Relatórios
 

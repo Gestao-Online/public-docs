@@ -26,7 +26,7 @@ O primeiro botão é **`Começar exportação (Padrão)`**, conheceremos um pouc
 
 ![](/erp-v2/assets/exportar_aba_vendas_janela.gif)
 
-Na tela de configuração, escolha a **forma de exportação dos dados**, entre *detalhado* ou *resumido*. O detalhado permite somente o download no formato de planilha, e o resumido no formato planilha e PDF.
+Na tela de configuração, escolha a **forma de exportação dos dados**, entre *detalhado* ou *resumido*. Nas duas formas, é possível exportar em **Planilha** ou **PDF**. A escolha da orientação do PDF, entre *retrato* e *paisagem*, está disponível somente no resumido.
 
 ![](/erp-v2/assets/exportar_aba_vendas_plan_pdf.gif)
 
@@ -65,7 +65,11 @@ Colocando assim uma linha com o resultado desse cálculo para você. Observe o r
 
 ![](/erp-v2/assets/exportar_aba_plan_calculo.png)
 
-Finalizando, você pode escolher se o cabeçalho personalizado irá aparecer ou não, e então exportar o arquivo (Lembrando da regra de **detalhado** e **resumido** que é explicada acima).
+Também é possível utilizar o painel `Ordenação` para definir a sequência dos registros, em ordem crescente ou decrescente. Ao ordenar por mais de uma coluna, a ordem da lista define a prioridade:
+
+![Ordenação das colunas na exportação](/erp-v2/assets/exportar_aba_ordenacao.png)
+
+Para finalizar, em **Ocultar cabeçalho?**, selecione **Sim** para remover o cabeçalho personalizado ou **Não** para exibi-lo e, então, exporte o arquivo.
 
 {% hint style="info" %}
 **Informação:** O cabeçalho personalizado trará a logo de sua empresa e os dados de quem emitiu o item exportado, assim como a data e hora da emissão!  😉👍
@@ -75,11 +79,37 @@ Finalizando, você pode escolher se o cabeçalho personalizado irá aparecer ou 
 
 ## Modo configuração e visualização
 
-Quando você ativa o **`Modo de configuração de visualização`**, uma tela interativa é aberta para você, podendo mover as colunas usando o mouse. Até as configurações de cálculo já aparecem na parte inferior  para você poder definir.
+Ao ativar o **`Modo de configuração de visualização`**, uma tela interativa é aberta, permitindo mover as colunas usando o mouse. As configurações de cálculo aparecem na parte inferior, e a ordenação é definida pelo ícone de cada coluna. A prévia mostra somente a estrutura, sem os dados reais.
 
 Observe a demonstração que fizemos logo abaixo:
 
 ![](/erp-v2/assets/exportar_aba_modo_visual.gif)
+
+## Recursos adicionais
+
+Além das configurações anteriores, estão disponíveis os recursos abaixo, nos dois modos de configuração:
+
+### Colunas calculadas
+
+Permite criar novas colunas com fórmulas, condições, totais ou acumuladores, sem alterar os dados originais:
+
+![Colunas calculadas na exportação](/erp-v2/assets/assets_relatorios_exportados_formatados_19.png)
+
+### Formatação condicional
+
+Permite destacar células ou linhas com cores quando uma condição for atendida:
+
+![Formatação condicional na exportação](/erp-v2/assets/assets_relatorios_exportados_formatados_20.png)
+
+### Tema do relatório
+
+Ao desativar a opção **Usar tema padrão**, é possível personalizar as cores do relatório:
+
+![Tema do relatório na exportação](/erp-v2/assets/assets_relatorios_exportados_formatados_21.png)
+
+{% hint style="info" %}
+**Informação:** Para ver o passo a passo e as regras de cada recurso, [**`clique aqui`**](/erp-v2/primeiro_acesso/relatorio_exportados_formatados.md) para acessar a documentação de **Relatórios Exportados/Formatados**.
+{% endhint %}
 
 ## Salvando favoritos
 
