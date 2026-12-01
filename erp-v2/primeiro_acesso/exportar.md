@@ -115,6 +115,8 @@ Ao desativar a opção **Usar tema padrão**, é possível personalizar as cores
 
 Finalizando o modo de exportação, saiba que esse modelo que criamos você pode salvar nos favoritos, e salvar quantos favoritos precisar, para utilizar sempre que quiser! 😁
 
+O favorito também guarda a ordenação, as colunas calculadas, as regras de formatação condicional e o tema do relatório.
+
 Clicando no botão **`Adicionar aos favoritos ⭐`** o modelo ficará disponível na janela que vimos no início da explicação. Observe abaixo o exemplo de uso:
 
 ![](/erp-v2/assets/exportar_aba_salvar_fav.gif)

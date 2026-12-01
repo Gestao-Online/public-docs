@@ -121,10 +121,28 @@ Nos tipos **Agregação** e **Acumulador**, escolha também o **Escopo**: *Grupo
 
 ![Criação de uma coluna calculada](/erp-v2/assets/assets_relatorios_exportados_formatados_19.png)
 
+Ao escrever a fórmula, o editor sugere opções: digite `{` para ver os campos disponíveis ou o início do nome de uma função, como `RO`. Use as setas do teclado para navegar e **Enter** ou **Tab** para inserir a sugestão. O destaque em vermelho indica que a fórmula ainda está incompleta ou possui algum erro:
+
+![Sugestões de campos no editor de fórmulas](/erp-v2/assets/assets_relatorios_exportados_formatados_22.png)
+
+Veja alguns exemplos de funções:
+
+| Função | O que faz | Exemplo |
+| --- | --- | --- |
+| **ROUND** | Arredonda para a quantidade de casas decimais informada | `ROUND({valor} * 1.1; 2)` |
+| **IFNULL** | Usa um valor alternativo, do mesmo tipo, quando o campo está vazio | `IFNULL({desconto}; 0)` |
+| **DAYS** | Calcula a quantidade de dias entre a data final e a data inicial | `DAYS({data_entrega}; {data_pedido})` |
+
+Os nomes dos campos nos exemplos são ilustrativos. Utilize os campos sugeridos pelo editor.
+
 Durante o preenchimento, o sistema valida a fórmula e informa se há algum erro. Ao finalizar, clique em **Salvar coluna**.
 
 {% hint style="info" %}
 **Informação:** Os campos utilizados na fórmula precisam estar em **Campos para exportação**. Na fórmula, utilize ponto para decimais (`0.9`) e `;` ou `,` para separar argumentos. As colunas calculadas não podem ser utilizadas em **Ordenação** e nem na soma ou contagem de **Cálculos**.
+{% endhint %}
+
+{% hint style="info" %}
+**Informação:** Também é possível utilizar na fórmula outra coluna calculada, exceto as do tipo **Agregação**, ou um valor dentro de um campo JSON, como `{pedido|dados.cliente.nome}`. Uma coluna não pode referenciar a si mesma, nem direta nem indiretamente por meio de outra coluna calculada.
 {% endhint %}
 
 ### Formatação Condicional (Opcional)
@@ -133,12 +151,14 @@ Com a **Formatação condicional**, é possível destacar células ou linhas qua
 
 - **Coluna avaliada:** Coluna cujo valor será comparado;
 - **Aplicar à:** *Célula da coluna avaliada* ou *Linha inteira*;
-- **Condição:** Comparação a ser realizada, como *É igual a*, *Maior que*, *Está entre*, *Contém* ou *Está vazio*. As opções variam conforme o tipo da coluna;
+- **Condição:** Comparação a ser realizada, como *É igual a*, *Maior que*, *Está entre*, *Contém*, *Está vazio*, *Está em (in)* ou *Não está em (notin)*. As duas últimas aceitam uma lista de valores. As opções variam conforme o tipo da coluna;
 - **Cor de fundo** e **Cor do texto:** Cores aplicadas quando a condição for atendida. É necessário escolher ao menos uma.
 
 ![Criação de uma regra de formatação condicional](/erp-v2/assets/assets_relatorios_exportados_formatados_20.png)
 
 Após clicar em **Salvar regra**, utilize as setas para alterar a ordem das regras. Quando mais de uma for atendida, a cor de fundo e a cor do texto serão definidas, separadamente, pela primeira regra da lista que tiver cada cor configurada.
+
+As regras colorem somente as linhas de dados: cabeçalhos, títulos de grupo e totais não são alterados. Ao agrupar, uma regra aplicada à **linha inteira** pode avaliar a coluna agrupada. Já uma regra de **célula** sobre essa coluna é ignorada, pois ela não é exibida nas linhas.
 
 {% hint style="warning" %}
 **Atenção:** As regras sobre colunas calculadas são aplicadas somente em **Planilha**. Além disso, na planilha, as condições de padrão (*like* e *notlike*) não diferenciam maiúsculas de minúsculas, mesmo com essa opção marcada.
@@ -168,6 +188,10 @@ Por padrão, a opção **Usar tema padrão** está ativada, mantendo as cores co
 
 {% hint style="info" %}
 **Informação:** As cores da **Formatação condicional** têm prioridade sobre as cores do tema. 😉👍
+{% endhint %}
+
+{% hint style="info" %}
+**Informação:** Ao salvar o relatório, a ordenação, as colunas calculadas, as regras de formatação e o tema são mantidos no modelo para serem reutilizados. 😉👍
 {% endhint %}
 
 ### Restrições/Exceções dos Relatórios
