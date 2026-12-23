@@ -43,7 +43,7 @@ Após clicarmos no botão adicionar nova movimentação, uma nova página será 
 
 ![](/erp-v2/assets/funcionalidades/financeiro/aba_movimentacao_add_menu.png)
 
-## Campos obrogatórios para preenchimento
+## Campos obrigatórios para preenchimento
 
 No momento do cadastro de uma nova movimentação, será necessário preencher alguns campos obrigatórios que têm o asterisco vermelho. Eles são essenciais para o mínimo funcionamento no sistema.
 
